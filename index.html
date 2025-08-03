@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElekBook</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background-color: #fff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .menu-toggle {
+      font-size: 24px;
+      cursor: pointer;
+      color: #000000;
+      margin-left: 10px;
+      left: 50px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      width: 35px;
+      height: 35px;
+      margin-right: 10px;
+      border-radius: 50%;
+    }
+
+    .logo span {
+      font-size: 24px;
+      font-weight: bold;
+      color: #e91e63;
+    }
+
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 200px;
+      height: 100%;
+      background-color: #fff;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      padding-top: 60px;
+      transition: left 0.3s ease;
+      z-index: 10;
+    }
+
+    .side-menu a {
+      padding: 15px;
+      text-decoration: none;
+      color: #000000;
+      font-size: 18px;
+      border-bottom: 1px solid rgba(0, 119, 255, 0.2);
+    }
+
+    .side-menu.open {
+      left: 0;
+    }
+
+    #mainContent {
+      padding: 20px;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 98%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #e91e63;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+
+    .grades button {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .grades button:hover {
+      background-color: #e62828;
+    }
+
+    .book-view {
+      display: none;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .book-grid img {
+      width: 100%;
+      height: 550px;
+      border: 3px solid blue;
+      cursor: pointer;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .back-btn {
+      font-size: 24px;
+      cursor: pointer;
+      margin-right: 15px;
+    }
+
+    .info-section {
+        display: none;
+        background-color: white;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 20px 10px rgba(253, 0, 0, 0.05);    
+    }
+        
+    .info-section h2 {
+        color: #223243;
+        margin-bottom: 20px;
+    }
+        
+    .info-section p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+    .menu-tog {
+        color: #000000;
+    }
+
+    #authModal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      border: 1px solid #ccc;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      z-index: 20;
+    }
+
+    #authTabs button {
+      margin: 5px;
+      padding: 10px;
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #authTabs button:hover {
+      background-color: #d81b60;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #d81b60;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+    <div class="logo">
+      <img src="BTP.png" alt="Logo">
+      <span>ElekBook</span>
+    </div>
+  </header>
+
+  <nav class="side-menu" id="sideMenu">
+    <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+    <a href="#" onclick="showSection('home')">Асоси</a>
+    <a href="#" onclick="showSection('info')">Маълумот</a>
+    <a href="#" onclick="showSection('contact')">Муроҷиат</a>
+    <a href="#" id="loginMenu" onclick="showLogin()">Ворид шудан</a>
+  </nav>
+
+  <main id="mainContent">
+    <section id="home">
+      <input type="text" placeholder="Ҷустуҷӯи синф" oninput="filterGrades()" id="searchInput">
+      <div class="grades">
+        <button onclick="showBooks(6)">СИНФИ 6</button>
+        <button onclick="showBooks(7)">СИНФИ 7</button>
+        <button onclick="showBooks(8)">СИНФИ 8</button>
+        <button onclick="showBooks(9)">СИНФИ 9</button>
+        <button onclick="showBooks(10)">СИНФИ 10</button>
+        <button onclick="showBooks(11)">СИНФИ 11</button>
+      </div>
+    </section>
+
+    <section id="info" style="display:none;" class="info-section">
+            <h2>Дар бораи ElekBook</h2>
+            <p><b>ElekBook</b>- ин платформаи онлайн барои пайдо кардани китобхои дарси сохта шудааст.</p>
+            <p>Мо ба корбарони худ имконият медихем, ки китобхоро аз синфи 6 то 11 пайдо кунанд.</p>
+            <p>Платформаи мо барои ҳамаи хонандагони мактабхои миёна мусоидат мекунад.</p>
+    </section>
+
+    <section id="contact" style="display:none;">
+      <div id="contactArea"></div>
+    </section>
+
+    <section id="booksSection" class="book-view">
+      <div class="top-bar">
+        <div class="back-btn" onclick="goBack()">&#8592;</div>
+        <h2 id="gradeTitle">СИНФ</h2>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+  </main>
+
+  <div id="authModal" style="display:none;">
+    <div id="authTabs">
+      <button onclick="showRegister()">Бақайдгирӣ</button>
+      <button onclick="showLoginForm()">Ворид шудан</button>
+    </div>
+
+    <div id="registerForm" style="display:none;">
+      <input type="text" placeholder="Ном">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Рамз">
+      <button onclick="registerUser()">Бақайдгирӣ</button>
+    </div>
+
+    <div id="loginForm" style="display:none;">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Рамз">
+      <button onclick="loginUser()">Ворид шудан</button>
+    </div>
+  </div>
+
+  
+  <script src="script.js"></script>
+  <script>
+    const booksData = {
+      6: [
+        { title: "", image: "11.webp", pdf: "adab6.pdf" },
+        { title: "", image: "matem6.jpeg", pdf: "matem6.pdf" },
+        { title: "", image: "zabon6.jpeg", pdf: "zabon6.pdf" },
+        
+      ],
+      7: [
+        { title: "Адабиёт 7", image: "kitob7_1.jpg", pdf: "kitob7_1.pdf" }
+      ]
+    };
+
+    function showBooks(grade) {
+      document.getElementById("home").style.display = "none";
+      document.getElementById("booksSection").style.display = "block";
+      document.getElementById("gradeTitle").innerText = `СИНФИ ${grade}`;
+
+      const bookGrid = document.getElementById("bookGrid");
+      bookGrid.innerHTML = "";
+
+      if (booksData[grade]) {
+        booksData[grade].forEach(book => {
+          const bookDiv = document.createElement("div");
+          bookDiv.innerHTML = `
+            <a href="${book.pdf}" target="_blank">
+              <img src="${book.image}" alt="${book.title}">
+              <p style="text-align:center">${book.title}</p>
+            </a>
+          `;
+          bookGrid.appendChild(bookDiv);
+        });
+      }
+    }
+
+    function goBack() {
+      document.getElementById("booksSection").style.display = "none";
+      document.getElementById("home").style.display = "block";
+    }
+
+  </script>
+</body>
+</html>
