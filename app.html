@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tj">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElekBook</title>
+  <style>
+    :root{
+      --pink:#e91e63;
+      --pink-600:#d81b60;
+      --text:#333;
+      --bg:#f5f5f5;
+      --card:#ffffff;
+      --accent:#673ab7;
+    }
+    *{box-sizing:border-box}
+    body {margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;background-color:var(--bg);color:var(--text)}
+    .header {display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background-color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.08);position:sticky;top:0;z-index:20}
+    .menu-toggle {font-size:24px;cursor:pointer;color:#000;margin-left:10px}
+    .logo {display:flex;align-items:center;gap:10px}
+    .logo img {width:35px;height:35px;border-radius:50%}
+    .logo span {font-size:22px;font-weight:800;color:var(--pink)}
+
+    .intro {text-align:center;padding:2rem 1rem;background:linear-gradient(90deg,#e0c3fc,#8ec5fc);font-size:1.1rem;animation:fadeIn 0.6s ease}
+    @keyframes fadeIn{from{opacity:.5;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+    .category-container {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;padding:2rem;max-width:1000px;margin:0 auto}
+    .category {background:var(--card);border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:1.25rem;text-align:center;border:1px solid rgba(0,0,0,.04);transition:transform .25s,box-shadow .25s;
+        text-align: center;
+    }
+    .category:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+    .category a{display:inline-block;text-decoration:none;color:var(--accent);font-size:1.15rem;font-weight:700}
+
+    .side-menu {position:fixed;top:0;left:-240px;width:220px;height:100%;background:#fff;display:flex;flex-direction:column;padding-top:60px;transition:left .3s ease;z-index:30;border-right:1px solid #eee}
+    .side-menu a {padding:14px 16px;text-decoration:none;color:#000;font-size:16px;border-bottom:1px solid rgba(0,0,0,.06)}
+    .side-menu.open{left:0}
+
+    main{padding:16px}
+
+    .hidden{display:none !important}
+
+    .info-section {background:#fff;border-radius:12px;padding:24px;box-shadow:0 10px 20px rgba(0,0,0,.06);max-width:900px;margin:24px auto}
+    .info-section h2{color:#223243;margin:0 0 10px}
+
+    /* Books */
+    .top-bar{display:flex;align-items:center;gap:10px;margin:0 auto 16px;max-width:1100px}
+    .back-btn{font-size:24px;cursor:pointer}
+    #gradeTitle{margin:0}
+
+    .book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;max-width:1100px;margin:0 auto}
+    .book-card{background:#fff;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.08);overflow:hidden;border:1px solid #eee;display:flex;flex-direction:column}
+    .book-cover{width:100%;aspect-ratio:3/4;object-fit:cover}
+    .book-body{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+    .book-title{font-size:15px;font-weight:700;line-height:1.3;min-height:40px}
+    .book-meta{font-size:12px;opacity:.7}
+    .btn{padding:10px 12px;background:var(--pink);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700}
+    .btn:hover{background:var(--pink-600)}
+
+    /* Auth */
+    #authModal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.28);z-index:50;padding:20px}
+    .auth-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 10px 24px rgba(0,0,0,.2);width:min(420px,92vw)}
+    #authTabs button, button{padding:10px 16px;background:var(--pink);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700}
+    #authTabs button:hover, button:hover{background:var(--pink-600)}
+    input[type="text"], input[type="email"], input[type="password"]{width:100%;padding:10px;margin:8px 0;border:2px solid var(--pink);border-radius:8px;font-size:15px}
+
+    @media (max-width:480px){.book-title{min-height:auto}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+    <div class="logo"><img src="images/foto.jpg" alt="Logo" /><span>ElekBook</span></div>
+  </header>
+
+  <nav class="side-menu" id="sideMenu">
+    <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+    <a href="index.html" onclick="showSection('home')">Асоси</a>
+    <a href="#" onclick="showSection('info')">Маълумот</a>
+    <a href="#" onclick="showSection('contact')">Муроҷиат</a>
+    <a href="app.html">Дигар китобхо</a>
+    <a href="#" id="loginMenu" onclick="showLogin()">Ворид шудан</a>
+  </nav>
+
+  <main id="mainContent">
+    <!-- HOME -->
+    <section id="homeSection">
+      <div class="intro">Қисмати "📚 Дигар китобҳо". Дар ин ҷо шумо метавонед китобҳои бадеӣ, илмӣ ва ғайраро пайдо кунед.</div>
+      <div class="category-container">
+        <div class="category"><a href="#" onclick="showBooks('fiction')">📘 Китобҳои бадеӣ</a></div>
+        <div class="category"><a href="#" onclick="showBooks('science')">📖 Китобҳои илмӣ</a></div>
+      </div>
+    </section>
+
+    <!-- INFO -->
+    <section id="infoSection" class="info-section hidden">
+      <h2>Дар бораи ElekBook</h2>
+      <p><b>ElekBook</b> — платформаи онлайн барои пайдо кардани китобҳои дарсӣ ва ғайридарсӣ сохта шудааст.</p>
+      <p>Мо ба корбарони худ имкон медиҳем, ки китобҳоро аз синфи 6 то 11 ва ҳамчунин китобҳои бадеӣ/илмӣ-ро пайдо кунанд.</p>
+      <p>Платформа барои ҳамаи хонандагон ва дӯстдорони китоб мусоид аст.</p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contactSection" class="hidden">
+      <div class="info-section">
+        <h2>Муроҷиат</h2>
+        <p>Барои ирсоли пешниҳоду саволҳо: <a href="mailto:elekbook@example.com">elekbook@example.com</a></p>
+      </div>
+    </section>
+
+    <!-- BOOKS -->
+    <section id="booksSection" class="hidden">
+      <div class="top-bar">
+        <div class="back-btn" onclick="goBack()">&#8592;</div>
+        <h2 id="gradeTitle">Китобҳо</h2>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal">
+    <div class="auth-card">
+      <div id="authTabs">
+        <button onclick="showRegister()">Бақайдгирӣ</button>
+        <button onclick="showLoginForm()">Ворид шудан</button>
+        <button style="float:right;background:#777;margin-left:auto" onclick="closeAuth()">Бастан</button>
+      </div>
+      <div id="registerForm" class="hidden">
+        <input type="text" placeholder="Ном" />
+        <input type="email" placeholder="Email" />
+        <input type="password" placeholder="Рамз" />
+        <button onclick="registerUser()">Бақайдгирӣ</button>
+      </div>
+      <div id="loginForm" class="hidden">
+        <input type="email" placeholder="Email" />
+        <input type="password" placeholder="Рамз" />
+        <button onclick="loginUser()">Ворид шудан</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ======= ДАСТГООҲҲОИ ЁРИСОН =======
+    const $ = (sel) => document.querySelector(sel);
+    const showEl = (el) => el.classList.remove('hidden');
+    const hideEl = (el) => el.classList.add('hidden');
+
+    function toggleMenu(){
+      const m = $('#sideMenu');
+      m.classList.toggle('open');
+    }
+
+    function showSection(which){
+      // пинҳон кардани тамоми қисмҳо
+      hideEl($('#homeSection'));
+      hideEl($('#infoSection'));
+      hideEl($('#contactSection'));
+      hideEl($('#booksSection'));
+
+      if(which==='home') showEl($('#homeSection'));
+      if(which==='info') showEl($('#infoSection'));
+      if(which==='contact') showEl($('#contactSection'));
+      toggleMenu();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function goBack(){ showSection('home'); }
+
+    // ======= МАЪЛУМОТИ КИТОБҲО =======
+    const BOOKS = {
+      fiction: [
+        //{ id:1, title:'Ашёҳои ноаён (роман)', author:'Нависанда A', cover:'images/fiction1.jpg', pdf:'pdf/fiction1.pdf' },
+        //{ id:2, title:'Шаби ситорадор', author:'Нависанда B', cover:'images/fiction2.jpg', pdf:'pdf/fiction2.pdf' },
+        //{ id:3, title:'Парасту бармегардад', author:'Нависанда C', cover:'images/fiction3.jpg', pdf:'pdf/fiction3.pdf' },
+        //{ id:4, title:'Қалбӣ ки сухан мегӯяд', author:'Нависанда D', cover:'images/fiction4.jpg', pdf:'pdf/fiction4.pdf' },
+      ],
+      science: [
+        { id:5, title:'Точикон', author:'Муҳаққиқ A', cover:'images/tojikon.webp', pdf:'pdf/tojikon.pdf' },
+        { id:6, title:'Вожаҳои компютер', author:'Муҳаққиқ B', cover:'images/kompyuter.jpg', pdf:'pdf/kompyuter.pdf' },
+        { id:7, title:'Ибораҳои рехта', author:'Муҳаққиқ C', cover:'images/iboraho.jpg', pdf:'pdf/iboraho.pdf' },
+        //{ id:8, title:'Биологияи муосир', author:'Муҳаққиқ D', cover:'images/science4.jpg', pdf:'pdf/science4.pdf' },
+      ],
+    };
+
+    function showBooks(category){
+      const list = BOOKS[category] || [];
+      const grid = $('#bookGrid');
+      grid.innerHTML = '';
+
+      // сарлавҳа
+      $('#gradeTitle').textContent = category === 'fiction' ? '📘 Китобҳои бадеӣ' : '📖 Китобҳои илмӣ';
+
+      // эҷоди кордҳо
+      list.forEach(b => {
+        const card = document.createElement('div');
+        card.className = 'book-card';
+        card.innerHTML = `
+          <img class="book-cover" src="${b.cover}" alt="${b.title}" onerror="this.src='images/placeholder.jpg'" />
+          <div class="book-body">
+            <div class="book-title">${b.title}</div>
+            <div class="book-meta">${b.author || ''}</div>
+            <button class="btn" onclick="openPdf('${b.pdf}')">ХОНДАН</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // намоиш
+      hideEl($('#homeSection'));
+      hideEl($('#infoSection'));
+      hideEl($('#contactSection'));
+      showEl($('#booksSection'));
+      toggleMenu();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function openPdf(path){
+      // Кушодани PDF дар равзанаи нав
+      if(!path){
+        alert('Файли PDF муайян нашудааст.');
+        return;
+      }
+      window.open(path, '_blank', 'noopener');
+    }
+
+    // ======= AUTH (демо) =======
+    function showLogin(){
+      $('#authModal').style.display = 'flex';
+      showLoginForm();
+      toggleMenu();
+    }
+    function closeAuth(){ $('#authModal').style.display = 'none'; }
+    function showRegister(){ hideEl($('#loginForm')); showEl($('#registerForm')); }
+    function showLoginForm(){ hideEl($('#registerForm')); showEl($('#loginForm')); }
+    function registerUser(){ alert('Бақайдгирӣ муваққатан ғайрифаъол.'); }
+    function loginUser(){ alert('Воридшавӣ муваққатан ғайрифаъол.'); }
+
+    // Ифтитоҳӣ
+    showSection('home');
+  </script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tg">
+<html lang="tj">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -117,7 +117,7 @@
 
     .book-grid img {
       width: 100%;
-      height: 550px;
+      height: 480px;
       border: 3px solid blue;
       cursor: pointer;
     }
@@ -199,7 +199,7 @@
   <header class="header">
     <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
     <div class="logo">
-      <img src="BTP.png" alt="Logo">
+      <img src="images/foto.jpg" alt="Logo">
       <span>ElekBook</span>
     </div>
   </header>
@@ -209,6 +209,7 @@
     <a href="#" onclick="showSection('home')">Асоси</a>
     <a href="#" onclick="showSection('info')">Маълумот</a>
     <a href="#" onclick="showSection('contact')">Муроҷиат</a>
+    <a href="app.html" onclick="showSection('')">Дигар китобҳо</a>
     <a href="#" id="loginMenu" onclick="showLogin()">Ворид шудан</a>
   </nav>
 
@@ -227,9 +228,9 @@
 
     <section id="info" style="display:none;" class="info-section">
             <h2>Дар бораи ElekBook</h2>
-            <p><b>ElekBook</b>- ин платформаи онлайн барои пайдо кардани китобхои дарси сохта шудааст.</p>
-            <p>Мо ба корбарони худ имконият медихем, ки китобхоро аз синфи 6 то 11 пайдо кунанд.</p>
-            <p>Платформаи мо барои ҳамаи хонандагони мактабхои миёна мусоидат мекунад.</p>
+            <p><b>ElekBook</b> — платформаи онлайн барои пайдо кардани китобҳои дарсӣ ва ғайридарсӣ сохта шудааст.</p>
+            <p>Мо ба корбарони худ имкон медиҳем, ки китобҳоро аз синфи 6 то 11 ва ҳамчунин китобҳои бадеӣ/илмӣ-ро пайдо кунанд.</p>
+            <p>Платформа барои ҳамаи хонандагон ва дӯстдорони китоб мусоид аст.</p>
     </section>
 
     <section id="contact" style="display:none;">
@@ -270,13 +271,39 @@
   <script>
     const booksData = {
       6: [
-        { title: "", image: "11.webp", pdf: "adab6.pdf" },
-        { title: "", image: "matem6.jpeg", pdf: "matem6.pdf" },
-        { title: "", image: "zabon6.jpeg", pdf: "zabon6.pdf" },
+        { title: "", image: "images/BTP-adabiyt6.jpeg", pdf: "pdf/BTP-adab6.pdf" },
+        { title: "", image: "images/BTP-matem6.jpeg", pdf: "pdf/BTP-matem6.pdf" },
+        { title: "", image: "images/BTP-zabon6.jpeg", pdf: "pdf/BTP-zabon6.pdf" },
         
       ],
       7: [
-        { title: "Адабиёт 7", image: "kitob7_1.jpg", pdf: "kitob7_1.pdf" }
+        { title: "", image: "images/BTP-adabiyt7.jpeg", pdf: "pdf/BTP-adab7.pdf" },
+        { title: "", image: "images/BTP-zabon7.jpeg", pdf: "pdf/BTP-zabon7.pdf" },
+        { title: "", image: "images/BTP-algebra7.jpeg", pdf: "pdf/BTP-algebra7.pdf" }
+      ],
+
+      8: [
+        { title: "", image: "images/BTP-adabiyt8.jpeg", pdf: "pdf/BTP-adab8.pdf" },
+        { title: "", image: "images/BTP-zabon8.jpeg", pdf: "pdf/BTP-zabon8.pdf" },
+        { title: "", image: "images/BTP-algebra8.jpeg", pdf: "pdf/BTP-algebra8.pdf" }
+      ],
+      
+      9: [
+        { title: "", image: "images/BTP-adab9.jpeg", pdf: "pdf/BTP-adab9.pdf" },
+        //{ title: "", image: "images/BTP-zabon9.jpeg", pdf: "pdf/BTP-zabon9.pdf" },
+        { title: "", image: "images/BTP-algebra9.jpeg", pdf: "pdf/BTP-algebra9.pdf" }
+      ],
+
+      10: [
+        { title: "", image: "images/BTP-adab10.jpeg", pdf: "pdf/BTP-adab10.pdf" },
+        //{ title: "", image: "images/BTP-zabon9.jpeg", pdf: "pdf/BTP-zabon9.pdf" },
+        { title: "", image: "images/BTP-algebra10.jpeg", pdf: "pdf/BTP-algebra10.pdf" }
+      ],
+
+      11: [
+        { title: "", image: "images/BTP-adab11.jpeg", pdf: "pdf/BTP-adab11.pdf" },
+        //{ title: "", image: "images/BTP-zabon9.jpeg", pdf: "pdf/BTP-zabon9.pdf" },
+        { title: "Алгебра 11", image: "images/foto.jpg", pdf: "pdf/BTP-algebra11.pdf" }
       ]
     };
 
